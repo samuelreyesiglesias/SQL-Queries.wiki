@@ -13,5 +13,7 @@ SELECT HOST_NAME ();
 --SELECCIONAR EL  HOST ID.
 SELECT HOST_ID ()  
 
+
+
 CROSS JOIN , SIRVE PARA UNIR DATOS DE TABLAS CRUZAR DATOS.
 --https://www.sqlshack.com/sql-cross-join-with-examples/
