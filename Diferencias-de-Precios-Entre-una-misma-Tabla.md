@@ -6,6 +6,8 @@ Analisis de data usando misma tabla SQL Server!
 
 
 DROP TABLE IF EXISTS #TESTTABLETMP
+
+
  SELECT 
  'SmartPhone' as Dispositivo,
  'Android' as Sistema,
