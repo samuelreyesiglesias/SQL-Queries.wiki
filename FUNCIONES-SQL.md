@@ -1,0 +1,54 @@
+`USE [ICGSAP_BD]`
+`GO`
+`/****** Object:  UserDefinedFunction [dbo].[fxObtenerFrontNumSeries]    Script Date: 19/10/2022 10:13:09 ******/`
+`SET ANSI_NULLS ON`
+`GO`
+`SET QUOTED_IDENTIFIER ON`
+`GO`
+
+`--fxObtenerFrontNumSeries(@IDEMPRESA, @IDEMPRESAMARCA, @FO`
+
+`alter FUNCTION [dbo].[fxObtenerFrontNumSeries]`
+`( `
+	`@IDEMPRESA INT ,`
+	`@IDEMPRESAMARCA INT ,`
+	`@FO	INT`
+`)`
+ `RETURNS @NUMSERIES TABLE(NUMSERIES VARCHAR(50))`
+`AS`
+`BEGIN`
+
+	`INSERT INTO @NUMSERIES`
+	`SELECT CONCAT(CAJAMANAGER,'C')  COLLATE Modern_Spanish_CI_AS  FROM LORENA.DBO.REM_CAJASFRONT WHERE`
+`IDFRONT = @FO OR IDFRONT IN (SELECT FO FROM ICGSAP_TB_ConfigSucursal WHERE IdEmpresa=@IDEMPRESA OR IdEmpresaMarca=@IDEMPRESAMARCA)`
+
+	 `RETURN  `
+`END`
+
+`go`
+`--SELECT * FROM DBO.fxObtenerFrontNumSeries(5,7,34)`
+
+
+
+`USE [ICGSAP_BD]`
+`GO`
+`/****** Object:  UserDefinedFunction [dbo].[ICGSAP_FX_ObtenerVentasCanal]    Script Date: 19/10/2022 09:02:12 ******/`
+`SET ANSI_NULLS ON`
+`GO`
+`SET QUOTED_IDENTIFIER ON`
+`GO`
+
+ 
+`alter FUNCTION [dbo].[fxObtenerCostingCode]`
+`( `
+	`@CODALMACEN INT `
+`)`
+ `RETURNS  VARCHAR(20)`
+`AS`
+`BEGIN`
+	`DECLARE @COSTINGCODE VARCHAR(20)=(SELECT CODIGOSAP AS COSTINGCODE FROM ICGSAP_BD.DBO.ICGSAP_TB_NormaReparto WHERE TIPO=1 AND CODIGOICG=@CODALMACEN)`
+	 `RETURN  @COSTINGCODE`
+`END`
+
+`--LA FUNCION SE OBTIENE ASI`
+`--SELECT DBO.fxObtenerCostingCode(33)`
