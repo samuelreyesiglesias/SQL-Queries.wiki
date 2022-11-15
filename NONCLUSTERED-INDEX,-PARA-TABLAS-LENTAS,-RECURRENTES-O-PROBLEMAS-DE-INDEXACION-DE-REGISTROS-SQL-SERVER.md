@@ -1,7 +1,7 @@
 ![image](https://user-images.githubusercontent.com/51006648/202016508-816d72ab-9cb0-4a53-9769-bfd865733b5e.png)
 
 /*
-Missing Index Details from SQLQuery96.sql - 192.168.1.109\SQLEXPRESS.ICGSAP_BD (ICGAdmin (77))
+Missing Index Details from SQLQuery96.sql -  
 The Query Processor estimates that implementing the following index could improve the query cost by 97.9737%.
 */
 
